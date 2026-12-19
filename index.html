@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus Academy — Learn to build</title>
+  <meta name="description" content="Learn HTML and JavaScript, build projects, and share your work.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav-wrap">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="Nexus Academy home">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>Nexus<span>Academy</span></span>
+      </a>
+      <button class="menu-button" type="button" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links">
+        <a class="active" href="index.html">Learn</a>
+        <a href="#showcase">Explore</a>
+        <a href="editor.html">Editor</a>
+      </div>
+      <div class="nav-actions">
+        <a class="button button-small button-ghost" href="profile.html">Profile</a>
+        <a class="button button-small" href="#courses">Start learning</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> Your next skill starts here</div>
+        <h1>Learn to code.<br><em>Build what matters.</em></h1>
+        <p>Structured lessons, hands-on challenges, and a community of builders. Turn your ideas into working projects.</p>
+        <div class="hero-actions">
+          <a class="button" href="#courses">Explore courses <span>→</span></a>
+          <a class="text-link" href="#showcase">See the showcase <span>↗</span></a>
+        </div>
+        <div class="learner-proof">
+          <div class="avatars" aria-hidden="true">
+            <span>AK</span><span>JM</span><span>SL</span><span>+</span>
+          </div>
+          <p><strong>2,400+ learners</strong><br>building every week</p>
+        </div>
+      </div>
+      <div class="hero-code" aria-label="Code editor preview">
+        <div class="code-window">
+          <div class="window-bar">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span>index.html</span>
+            <b>●</b>
+          </div>
+          <pre><code><span class="pink">&lt;main</span> <span class="cyan">class</span>=<span class="green">"build"</span><span class="pink">&gt;</span>
+  <span class="pink">&lt;h1&gt;</span>Welcome, builder<span class="pink">&lt;/h1&gt;</span>
+  <span class="pink">&lt;p&gt;</span>What will you create?<span class="pink">&lt;/p&gt;</span>
+  <span class="pink">&lt;button</span> <span class="cyan">onclick</span>=<span class="green">"start()"</span><span class="pink">&gt;</span>
+    Start building
+  <span class="pink">&lt;/button&gt;</span>
+<span class="pink">&lt;/main&gt;</span></code></pre>
+          <div class="preview-strip">
+            <span>Live preview</span>
+            <div class="preview-card">
+              <strong>Welcome, builder</strong>
+              <p>What will you create?</p>
+              <button>Start building</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="courses-section" id="courses">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow"><span></span> Learning paths</div>
+            <h2>Choose your starting point</h2>
+          </div>
+          <a class="text-link" href="courses/html.html">View all courses <span>→</span></a>
+        </div>
+        <div class="course-grid">
+          <article class="course-card featured">
+            <div class="course-top">
+              <span class="course-icon html-icon">&lt;/&gt;</span>
+              <span class="level">Beginner</span>
+            </div>
+            <h3>HTML Foundations</h3>
+            <p>Build the structure of the web with semantic, accessible markup.</p>
+            <div class="course-meta"><span>12 lessons</span><i></i><span>4 hours</span></div>
+            <div class="progress-row"><div class="progress"><span style="width: 35%"></span></div><strong>35%</strong></div>
+            <a class="card-link" href="courses/html.html">Continue course <span>→</span></a>
+          </article>
+          <article class="course-card">
+            <div class="course-top">
+              <span class="course-icon js-icon">JS</span>
+              <span class="level">Beginner</span>
+            </div>
+            <h3>JavaScript Essentials</h3>
+            <p>Bring websites to life with variables, functions, and interactions.</p>
+            <div class="course-meta"><span>18 lessons</span><i></i><span>6 hours</span></div>
+            <div class="progress-row"><div class="progress"><span style="width: 0%"></span></div><strong>0%</strong></div>
+            <a class="card-link" href="courses/javascript.html">Start course <span>→</span></a>
+          </article>
+          <article class="course-card">
+            <div class="course-top">
+              <span class="course-icon css-icon">#</span>
+              <span class="level">Beginner</span>
+            </div>
+            <h3>CSS in Action</h3>
+            <p>Master layouts, typography, color, and responsive design.</p>
+            <div class="course-meta"><span>15 lessons</span><i></i><span>5 hours</span></div>
+            <div class="progress-row"><div class="progress"><span style="width: 0%"></span></div><strong>0%</strong></div>
+            <a class="card-link" href="#courses">Coming soon <span>→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase-section" id="showcase">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow"><span></span> Community showcase</div>
+            <h2>Built by learners</h2>
+          </div>
+          <a class="text-link" href="editor.html">Submit a project <span>→</span></a>
+        </div>
+        <div class="showcase-grid">
+          <article class="project-card">
+            <div class="project-art art-one"><div class="mini-browser"><i></i><i></i><i></i><strong>Orbit</strong><span>Explore</span></div></div>
+            <div class="project-info"><div><h3>Orbit Portfolio</h3><p>by Maya Chen</p></div><button class="like-button" aria-label="Like Orbit Portfolio">♡ <span>124</span></button></div>
+          </article>
+          <article class="project-card">
+            <div class="project-art art-two"><div class="weather-card"><span>MON</span><strong>24°</strong><i>☀</i></div></div>
+            <div class="project-info"><div><h3>Weatherly</h3><p>by Alex Kim</p></div><button class="like-button" aria-label="Like Weatherly">♡ <span>98</span></button></div>
+          </article>
+          <article class="project-card">
+            <div class="project-art art-three"><div class="task-card"><strong>Today</strong><span>✓ Design review</span><span>○ Build prototype</span><span>○ Write notes</span></div></div>
+            <div class="project-info"><div><h3>Focus Board</h3><p>by Sam Rivera</p></div><button class="like-button" aria-label="Like Focus Board">♡ <span>76</span></button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner"><a class="brand" href="index.html"><span class="brand-mark">&lt;/&gt;</span><span>Nexus<span>Academy</span></span></a><p>Learn. Build. Share.</p></div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

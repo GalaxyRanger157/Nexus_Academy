@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Editor — Nexus Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav-wrap"><nav class="nav container">
+    <a class="brand" href="index.html"><span class="brand-mark">&lt;/&gt;</span><span>Nexus<span>Academy</span></span></a>
+    <div class="nav-links"><a href="index.html">Learn</a><a href="index.html#showcase">Explore</a><a class="active" href="editor.html">Editor</a></div>
+    <div class="nav-actions"><a class="button button-small button-ghost" href="profile.html">Profile</a></div>
+  </nav></header>
+  <main class="editor-page">
+    <div class="editor-toolbar">
+      <input class="editor-project-name" value="Untitled project" aria-label="Project name">
+      <button class="button button-small" id="run-project">Run <span>▶</span></button>
+    </div>
+    <div class="editor-grid">
+      <div class="code-panes">
+        <div class="code-pane"><label>HTML</label><textarea id="html-code" spellcheck="false">&lt;main&gt;
+  &lt;h1&gt;Hello, builder!&lt;/h1&gt;
+  &lt;p&gt;This is my first project.&lt;/p&gt;
+  &lt;button&gt;Click me&lt;/button&gt;
+&lt;/main&gt;</textarea></div>
+        <div class="code-pane"><label>CSS</label><textarea id="css-code" spellcheck="false">body {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  font-family: sans-serif;
+  background: #f1f4e9;
+}
+main { text-align: center; }
+button { padding: 10px 16px; }</textarea></div>
+        <div class="code-pane"><label>JavaScript</label><textarea id="js-code" spellcheck="false">document.querySelector("button").addEventListener("click", () => {
+  alert("Nice work!");
+});</textarea></div>
+      </div>
+      <div class="preview-pane"><iframe id="preview" title="Project preview"></iframe></div>
+    </div>
+  </main>
+  <script>
+    const html = document.querySelector("#html-code");
+    const css = document.querySelector("#css-code");
+    const js = document.querySelector("#js-code");
+    const preview = document.querySelector("#preview");
+    function runProject() {
+      preview.srcdoc = `<!doctype html><html><head><style>${css.value}</style></head><body>${html.value}<script>${js.value}<\/script></body></html>`;
+    }
+    document.querySelector("#run-project").addEventListener("click", runProject);
+    [html, css, js].forEach((field) => field.addEventListener("input", runProject));
+    runProject();
+  </script>
+</body>
+</html>
