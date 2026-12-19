@@ -18,6 +18,9 @@ const lessons = [
 
 const courseTitle = document.querySelector(".lesson-sidebar h2")?.textContent || "";
 const isJavaScript = courseTitle.includes("JavaScript");
+const courseId = isJavaScript ? "javascript-essentials" : "html-foundations";
+let activeLesson = 0;
+Nexus.startCourse(courseId);
 const jsLessons = [
   { title: "Introduction to JavaScript", text: "JavaScript makes webpages interactive. It can respond to clicks, update content, store data, and communicate with services.", code: 'const name = "Learner";<br><br>console.log("Welcome, " + name);' },
   { title: "Variables", text: "Variables store values your program can reuse. Use const for values that should stay fixed and let for values that change.", code: 'const course = "JavaScript";<br>let progress = 0;<br>progress = 25;' },
@@ -35,8 +38,8 @@ buttons.forEach((button) => {
   button.addEventListener("click", () => {
     buttons.forEach((item) => item.classList.remove("active"));
     button.classList.add("active");
-    const index = Number(button.dataset.lesson);
-    const lesson = (isJavaScript ? jsLessons : lessons)[index] || (isJavaScript ? jsLessons[0] : lessons[0]);
+    activeLesson = Number(button.dataset.lesson);
+    const lesson = (isJavaScript ? jsLessons : lessons)[activeLesson] || (isJavaScript ? jsLessons[0] : lessons[0]);
     title.textContent = lesson.title;
     text.textContent = lesson.text;
     code.innerHTML = lesson.code;
@@ -46,6 +49,7 @@ buttons.forEach((button) => {
 if (next) {
   next.addEventListener("click", (event) => {
     event.preventDefault();
+    Nexus.completeLesson(courseId, activeLesson);
     next.textContent = "Completed ✓";
     next.style.background = "var(--green)";
   });

@@ -19,6 +19,12 @@
   const makeId = () => globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
   window.Nexus = {
+    courseCatalog: [
+      { id: "javascript-essentials", title: "JavaScript Essentials", subject: "JavaScript", description: "Start programming with variables, functions, and interactive exercises.", href: "courses/javascript.html", lessons: 18, available: true, icon: "JS", iconClass: "js-icon" },
+      { id: "javascript-dom", title: "JavaScript and the DOM", subject: "JavaScript", description: "Learn how JavaScript can respond to people and update a webpage.", href: "", lessons: 12, available: false, icon: "JS", iconClass: "js-icon" },
+      { id: "html-foundations", title: "HTML Foundations", subject: "HTML + CSS", description: "Build webpage structure with semantic, accessible HTML.", href: "courses/html.html", lessons: 12, available: true, icon: "</>", iconClass: "html-icon" },
+      { id: "css-foundations", title: "CSS Foundations", subject: "HTML + CSS", description: "Style your pages with color, typography, and layout.", href: "", lessons: 15, available: false, icon: "#", iconClass: "css-icon" }
+    ],
     accounts: () => read(keys.accounts, []),
     currentAccountId: () => localStorage.getItem(keys.current),
     currentAccount() {
@@ -28,7 +34,15 @@
       const name = displayName.trim();
       if (!name) throw new Error("Please enter a display name.");
       const accounts = this.accounts();
-      const account = { id: makeId(), displayName: name, bio: bio.trim(), avatar, createdAt: new Date().toISOString() };
+      const account = {
+        id: makeId(),
+        displayName: name,
+        bio: bio.trim(),
+        avatar,
+        createdAt: new Date().toISOString(),
+        courses: [],
+        completedLessons: []
+      };
       accounts.push(account);
       write(keys.accounts, accounts);
       localStorage.setItem(keys.current, account.id);
@@ -50,6 +64,37 @@
     useAccount(id) {
       if (!this.accounts().some((account) => account.id === id)) throw new Error("That profile could not be found.");
       localStorage.setItem(keys.current, id);
+    },
+    startCourse(courseId) {
+      const account = this.currentAccount();
+      if (!account) return false;
+      const courses = account.courses || [];
+      if (!courses.includes(courseId)) this.updateAccount({ courses: [...courses, courseId] });
+      return true;
+    },
+    completeLesson(courseId, lessonId) {
+      const account = this.currentAccount();
+      if (!account) return false;
+      const courses = account.courses || [];
+      const completedLessons = account.completedLessons || [];
+      const lessonKey = `${courseId}:${lessonId}`;
+      this.updateAccount({
+        courses: courses.includes(courseId) ? courses : [...courses, courseId],
+        completedLessons: completedLessons.includes(lessonKey) ? completedLessons : [...completedLessons, lessonKey]
+      });
+      return true;
+    },
+    profileStats(accountId = this.currentAccountId()) {
+      if (!accountId) return { votesReceived: 0, votesGiven: 0, lessonsCompleted: 0, programCount: 0 };
+      const programs = this.programs();
+      const ownedPrograms = programs.filter((program) => program.authorId === accountId);
+      const account = this.accounts().find((item) => item.id === accountId);
+      return {
+        votesReceived: ownedPrograms.reduce((total, program) => total + program.votes.length, 0),
+        votesGiven: programs.filter((program) => program.votes.includes(accountId)).length,
+        lessonsCompleted: account?.completedLessons?.length || 0,
+        programCount: ownedPrograms.length
+      };
     },
     deleteCurrentAccount() {
       const id = this.currentAccountId();

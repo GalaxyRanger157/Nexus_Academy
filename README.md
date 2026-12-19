@@ -12,14 +12,18 @@ python3 -m http.server 8000
 
 Then visit `http://localhost:8000`.
 
-## Run on github
+## Run on GitHub Pages
+
 https://galaxyranger157.github.io/Nexus_Academy/
 
-## Prototype features
+## Pages
 
-- Separate JavaScript and HTML + CSS learning paths
-- Webpage and JavaScript program editor with a sandboxed preview/output
-- Local learner profiles, editable bios and avatars, and profile-owned programs
-- Program voting and discussion
+- `index.html` — Home and an introduction to Nexus Academy
+- `browse.html` — Community project gallery, sortable by hot, top, recent, and oldest
+- `learn.html` — JavaScript and HTML + CSS course catalog
+- `profile.html` — Learner profile, courses in progress, programs, and activity stats
+- `editor.html` — Create a webpage or JavaScript program
 
-Profiles, programs, votes, and comments are stored in the current browser's `localStorage`. This is a front-end prototype, not a secure account system or a shared online database. Data is not synced between browsers or visitors.
+Individual course lessons, program details and discussions, and local account settings are also available from those pages.
+
+Profiles, course progress, programs, votes, and discussions are stored in the current browser's `localStorage`. This is a front-end prototype, not a secure account system or a shared online database. Data is not synced between browsers or visitors.

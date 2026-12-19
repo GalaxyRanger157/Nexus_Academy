@@ -3,124 +3,51 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nexus Academy — Learn to build</title>
-  <meta name="description" content="Learn HTML and JavaScript, build projects, and share your work.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <title>Nexus Academy — Learn, build, share</title>
+  <meta name="description" content="Learn to code, build projects, and share what you make with the Nexus Academy community.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="nav-wrap">
-    <nav class="nav container" aria-label="Main navigation">
-      <a class="brand" href="index.html" aria-label="Nexus Academy home">
-        <span class="brand-mark">&lt;/&gt;</span>
-        <span>Nexus<span>Academy</span></span>
-      </a>
-      <button class="menu-button" type="button" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <div class="nav-links">
-        <a class="active" href="index.html">Learn</a>
-        <a href="#showcase">Explore</a>
-        <a href="editor.html">Editor</a>
-      </div>
-      <div class="nav-actions">
-        <a class="button button-small button-ghost" href="profile.html">Profile</a>
-        <a class="button button-small" href="account.html">Account</a>
-      </div>
-    </nav>
-  </header>
-
+  <header class="nav-wrap"><nav class="nav container" aria-label="Main navigation">
+    <a class="brand" href="index.html" aria-label="Nexus Academy home"><span class="brand-mark">&lt;/&gt;</span><span>Nexus<span>Academy</span></span></a>
+    <button class="menu-button" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="nav-links"><a class="active" aria-current="page" href="index.html">Home</a><a href="browse.html">Browse</a><a href="learn.html">Learn</a><a href="profile.html">Profile</a></div>
+    <div class="nav-actions"><a class="button button-small button-ghost" href="account.html">Account</a><a class="button button-small" href="editor.html">Create a program</a></div>
+  </nav></header>
   <main>
-    <section class="hero container">
+    <section class="hero container home-hero">
       <div class="hero-copy">
-        <div class="eyebrow"><span></span> Your next skill starts here</div>
-        <h1>Learn to code.<br><em>Build what matters.</em></h1>
-        <p>Structured lessons, hands-on challenges, and a community of builders. Turn your ideas into working projects.</p>
-        <div class="hero-actions">
-          <a class="button" href="#courses">Explore courses <span>→</span></a>
-          <a class="text-link" href="#showcase">See the showcase <span>↗</span></a>
-        </div>
-        <div class="learner-proof">
-          <div class="avatars" aria-hidden="true">
-            <span>AK</span><span>JM</span><span>SL</span><span>+</span>
-          </div>
-          <p><strong>2,400+ learners</strong><br>building every week</p>
-        </div>
+        <div class="eyebrow"><span></span> A place to grow your skills</div>
+        <h1>Learn to code.<br><em>Make it yours.</em></h1>
+        <p>Nexus Academy brings learning and making together. Explore coding courses, build your own programs, and share what you create with a community of learners.</p>
+        <div class="hero-actions"><a class="button" href="learn.html">Explore learning <span>→</span></a><a class="text-link" href="browse.html">Browse projects <span>↗</span></a></div>
+        <div class="home-values"><span>01 <b>Learn at your pace</b></span><span>02 <b>Build real projects</b></span><span>03 <b>Share with others</b></span></div>
       </div>
-      <div class="hero-code" aria-label="Code editor preview">
+      <div class="hero-code" aria-label="A preview of code and its result">
         <div class="code-window">
-          <div class="window-bar">
-            <div class="dots"><i></i><i></i><i></i></div>
-            <span>index.html</span>
-            <b>●</b>
-          </div>
-          <pre><code><span class="pink">&lt;main</span> <span class="cyan">class</span>=<span class="green">"build"</span><span class="pink">&gt;</span>
-  <span class="pink">&lt;h1&gt;</span>Welcome, builder<span class="pink">&lt;/h1&gt;</span>
-  <span class="pink">&lt;p&gt;</span>What will you create?<span class="pink">&lt;/p&gt;</span>
-  <span class="pink">&lt;button</span> <span class="cyan">onclick</span>=<span class="green">"start()"</span><span class="pink">&gt;</span>
-    Start building
-  <span class="pink">&lt;/button&gt;</span>
+          <div class="window-bar"><div class="dots"><i></i><i></i><i></i></div><span>your-idea.html</span><b>●</b></div>
+          <pre><code><span class="pink">&lt;main</span> <span class="cyan">class</span>=<span class="green">"your-idea"</span><span class="pink">&gt;</span>
+  <span class="pink">&lt;h1&gt;</span>Imagine it<span class="pink">&lt;/h1&gt;</span>
+  <span class="pink">&lt;p&gt;</span>Then build it.<span class="pink">&lt;/p&gt;</span>
 <span class="pink">&lt;/main&gt;</span></code></pre>
-          <div class="preview-strip">
-            <span>Live preview</span>
-            <div class="preview-card">
-              <strong>Welcome, builder</strong>
-              <p>What will you create?</p>
-              <button>Start building</button>
-            </div>
-          </div>
+          <div class="preview-strip"><span>What you make is up to you</span><div class="preview-card"><strong>Imagine it</strong><p>Then build it.</p><button>Keep creating</button></div></div>
         </div>
       </div>
     </section>
-
-    <section class="courses-section" id="courses">
+    <section class="home-sections">
       <div class="container">
-        <div class="section-heading">
-          <div>
-            <div class="eyebrow"><span></span> Learning paths</div>
-            <h2>Pick a subject to explore</h2>
-          </div>
+        <div class="section-heading"><div><div class="eyebrow"><span></span> Your space to learn and create</div><h2>Start anywhere. Keep building.</h2></div></div>
+        <div class="home-feature-grid">
+          <a class="home-feature" href="learn.html"><span class="feature-icon feature-learn">01</span><h3>Learn something new</h3><p>Find beginner-friendly courses in JavaScript and HTML + CSS, with more paths to come.</p><b>Explore courses →</b></a>
+          <a class="home-feature" href="browse.html"><span class="feature-icon feature-browse">02</span><h3>See what others made</h3><p>Browse learner projects, discover new ideas, and vote for programs you enjoy.</p><b>Browse projects →</b></a>
+          <a class="home-feature" href="editor.html"><span class="feature-icon feature-create">03</span><h3>Make it yours</h3><p>Try a webpage or JavaScript program in the editor, then share it with the community.</p><b>Start creating →</b></a>
         </div>
-        <div class="learning-paths">
-          <section class="learning-path">
-            <div class="path-heading"><span class="course-icon js-icon">JS</span><div><h3>JavaScript</h3><p>Learn to program, solve problems, and make interactive projects.</p></div></div>
-            <div class="path-courses">
-              <a class="path-course" href="courses/javascript.html"><span class="path-number">01</span><span><strong>JavaScript Essentials</strong><small>Variables, functions, and your first programs</small></span><b>→</b></a>
-              <a class="path-course" href="editor.html?type=program"><span class="path-number">02</span><span><strong>Make a JavaScript program</strong><small>Practice by building something of your own</small></span><b>→</b></a>
-            </div>
-          </section>
-          <section class="learning-path">
-            <div class="path-heading"><span class="course-icon html-icon">&lt;/&gt;</span><div><h3>HTML + CSS</h3><p>Design and build webpages from the first tag to a polished layout.</p></div></div>
-            <div class="path-courses">
-              <a class="path-course" href="courses/html.html"><span class="path-number">01</span><span><strong>HTML Foundations</strong><small>Structure pages with accessible HTML</small></span><b>→</b></a>
-              <a class="path-course" href="editor.html?type=webpage"><span class="path-number">02</span><span><strong>Build a webpage</strong><small>Combine HTML and CSS in the live editor</small></span><b>→</b></a>
-            </div>
-          </section>
-        </div>
-      </div>
-    </section>
-
-    <section class="showcase-section" id="showcase">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <div class="eyebrow"><span></span> Community showcase</div>
-            <h2>Built by learners</h2>
-          </div>
-          <a class="text-link" href="editor.html">Submit a project <span>→</span></a>
-        </div>
-        <div class="showcase-grid" id="community-programs"></div>
-        <p class="empty-programs" id="empty-programs">No community programs yet. <a href="editor.html">Create the first one →</a></p>
       </div>
     </section>
   </main>
-
-  <footer>
-    <div class="container footer-inner"><a class="brand" href="index.html"><span class="brand-mark">&lt;/&gt;</span><span>Nexus<span>Academy</span></span></a><p>Learn. Build. Share.</p></div>
-  </footer>
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <footer><div class="container footer-inner"><a class="brand" href="index.html"><span class="brand-mark">&lt;/&gt;</span><span>Nexus<span>Academy</span></span></a><p>Learn. Build. Share.</p></div></footer>
+  <script src="data.js"></script><script src="app.js"></script>
 </body>
 </html>

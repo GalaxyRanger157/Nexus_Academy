@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse projects — Nexus Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav-wrap"><nav class="nav container" aria-label="Main navigation">
+    <a class="brand" href="index.html"><span class="brand-mark">&lt;/&gt;</span><span>Nexus<span>Academy</span></span></a>
+    <button class="menu-button" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="nav-links"><a href="index.html">Home</a><a class="active" aria-current="page" href="browse.html">Browse</a><a href="learn.html">Learn</a><a href="profile.html">Profile</a></div>
+    <div class="nav-actions"><a class="button button-small button-ghost" href="account.html">Account</a><a class="button button-small" href="editor.html">Create a program</a></div>
+  </nav></header>
+  <main class="container browse-page">
+    <div class="page-intro"><div><div class="eyebrow"><span></span> Community gallery</div><h1>Browse projects</h1><p>Explore what learners have been making. Find inspiration, then create something of your own.</p></div><a class="button" href="editor.html">Create a program <span>+</span></a></div>
+    <div class="browse-toolbar"><p id="browse-count" aria-live="polite"></p><label for="sort-programs">Sort by
+      <select id="sort-programs">
+        <option value="hot">Hot</option><option value="top">Top</option><option value="recent">Recent</option><option value="oldest">Oldest</option>
+      </select>
+    </label></div>
+    <div class="showcase-grid browse-grid" id="browse-programs"></div>
+    <div class="browse-empty" id="browse-empty" hidden><div class="empty-art">&lt;/&gt;</div><h2>The gallery is ready for its first project</h2><p>Build a webpage or program and share it here for other learners to discover.</p><a class="button" href="editor.html">Make the first project <span>→</span></a></div>
+  </main>
+  <footer><div class="container footer-inner"><a class="brand" href="index.html"><span class="brand-mark">&lt;/&gt;</span><span>Nexus<span>Academy</span></span></a><p>Learn. Build. Share.</p></div></footer>
+  <script src="data.js"></script><script src="app.js"></script><script src="browse.js"></script>
+</body>
+</html>

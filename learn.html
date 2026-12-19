@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn — Nexus Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav-wrap"><nav class="nav container" aria-label="Main navigation">
+    <a class="brand" href="index.html"><span class="brand-mark">&lt;/&gt;</span><span>Nexus<span>Academy</span></span></a>
+    <button class="menu-button" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="nav-links"><a href="index.html">Home</a><a href="browse.html">Browse</a><a class="active" aria-current="page" href="learn.html">Learn</a><a href="profile.html">Profile</a></div>
+    <div class="nav-actions"><a class="button button-small button-ghost" href="account.html">Account</a><a class="button button-small" href="editor.html">Create a program</a></div>
+  </nav></header>
+  <main class="container learn-page">
+    <div class="page-intro"><div><div class="eyebrow"><span></span> Your learning paths</div><h1>Learn at your own pace.</h1><p>Choose a subject, explore a course, and keep track of what you’re working on.</p></div></div>
+    <section class="subject-section">
+      <div class="subject-heading"><span class="course-icon js-icon">JS</span><div><h2>JavaScript</h2><p>Learn programming fundamentals and make interactive projects.</p></div></div>
+      <div class="course-grid learn-course-grid" id="javascript-courses"></div>
+    </section>
+    <section class="subject-section">
+      <div class="subject-heading"><span class="course-icon html-icon">&lt;/&gt;</span><div><h2>HTML + CSS</h2><p>Structure and style webpages for the people who use them.</p></div></div>
+      <div class="course-grid learn-course-grid" id="web-courses"></div>
+    </section>
+    <section class="coming-soon"><span class="course-icon css-icon">+</span><div><h2>More paths are on the way</h2><p>We’re preparing more courses. For now, pick a subject above and start learning.</p></div></section>
+  </main>
+  <footer><div class="container footer-inner"><a class="brand" href="index.html"><span class="brand-mark">&lt;/&gt;</span><span>Nexus<span>Academy</span></span></a><p>Learn. Build. Share.</p></div></footer>
+  <script src="data.js"></script><script src="app.js"></script><script src="learn.js"></script>
+</body>
+</html>
