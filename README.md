@@ -1,2 +1,2 @@
-# Nexus_Academy.github.io
+# Nexus_Academy
 Trying to design a website
