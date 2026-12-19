@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Project Editor — Nexus Academy</title>
+  <title>Program editor — Nexus Academy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
@@ -10,22 +10,37 @@
 <body>
   <header class="nav-wrap"><nav class="nav container">
     <a class="brand" href="index.html"><span class="brand-mark">&lt;/&gt;</span><span>Nexus<span>Academy</span></span></a>
-    <div class="nav-links"><a href="index.html">Learn</a><a href="index.html#showcase">Explore</a><a class="active" href="editor.html">Editor</a></div>
-    <div class="nav-actions"><a class="button button-small button-ghost" href="profile.html">Profile</a></div>
+    <button class="menu-button" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="nav-links"><a href="index.html">Learn</a><a href="index.html#showcase">Explore</a><a class="active" href="editor.html">Create</a></div>
+    <div class="nav-actions"><a class="button button-small button-ghost" href="profile.html">Profile</a><a class="button button-small" href="account.html">Account</a></div>
   </nav></header>
   <main class="editor-page">
-    <div class="editor-toolbar">
-      <input class="editor-project-name" value="Untitled project" aria-label="Project name">
-      <button class="button button-small" id="run-project">Run <span>▶</span></button>
-    </div>
-    <div class="editor-grid">
-      <div class="code-panes">
-        <div class="code-pane"><label>HTML</label><textarea id="html-code" spellcheck="false">&lt;main&gt;
+    <section class="editor-start container" id="editor-start">
+      <div class="eyebrow"><span></span> Start creating</div>
+      <h1>What do you want to make?</h1>
+      <p>Choose a project type. You can rename it and edit the starter code once you open the workspace.</p>
+      <div class="project-type-grid">
+        <button class="project-type-card" data-type="webpage" type="button"><span class="course-icon html-icon">&lt;/&gt;</span><strong>Webpage</strong><small>Build with HTML, CSS, and JavaScript. See your webpage update live.</small><b>Choose webpage →</b></button>
+        <button class="project-type-card" data-type="program" type="button"><span class="course-icon js-icon">JS</span><strong>Program</strong><small>Write JavaScript and run it in a safe output panel.</small><b>Choose program →</b></button>
+      </div>
+    </section>
+    <section class="editor-workspace" id="editor-workspace" hidden>
+      <div class="editor-toolbar">
+        <a class="back-link" href="editor.html">← Choose type</a>
+        <span class="editor-kind" id="editor-kind"></span>
+        <input class="editor-project-name" id="project-title" maxlength="70" value="Untitled project" aria-label="Project title">
+        <button class="button button-small button-ghost" id="save-project" type="button">Save program</button>
+        <button class="button button-small" id="run-project" type="button">Run <span>▶</span></button>
+      </div>
+      <label class="sr-only" for="project-description">Project description</label>
+      <input class="project-description" id="project-description" maxlength="180" placeholder="Add a short description...">
+      <div class="editor-grid">
+        <div class="code-panes">
+          <div class="code-pane webpage-pane"><label for="html-code">HTML</label><textarea id="html-code" spellcheck="false">&lt;main&gt;
   &lt;h1&gt;Hello, builder!&lt;/h1&gt;
-  &lt;p&gt;This is my first project.&lt;/p&gt;
-  &lt;button&gt;Click me&lt;/button&gt;
+  &lt;p&gt;This is my first webpage.&lt;/p&gt;
 &lt;/main&gt;</textarea></div>
-        <div class="code-pane"><label>CSS</label><textarea id="css-code" spellcheck="false">body {
+          <div class="code-pane webpage-pane"><label for="css-code">CSS</label><textarea id="css-code" spellcheck="false">body {
   margin: 0;
   display: grid;
   place-items: center;
@@ -33,26 +48,16 @@
   font-family: sans-serif;
   background: #f1f4e9;
 }
-main { text-align: center; }
-button { padding: 10px 16px; }</textarea></div>
-        <div class="code-pane"><label>JavaScript</label><textarea id="js-code" spellcheck="false">document.querySelector("button").addEventListener("click", () => {
-  alert("Nice work!");
-});</textarea></div>
+main { text-align: center; }</textarea></div>
+          <div class="code-pane script-pane"><label for="js-code">JavaScript</label><textarea id="js-code" spellcheck="false">console.log("Nice work, builder!");</textarea></div>
+        </div>
+        <div class="preview-pane">
+          <div class="output-heading" id="output-heading">Live preview</div>
+          <iframe id="preview" title="Program output" sandbox="allow-scripts"></iframe>
+        </div>
       </div>
-      <div class="preview-pane"><iframe id="preview" title="Project preview"></iframe></div>
-    </div>
+    </section>
   </main>
-  <script>
-    const html = document.querySelector("#html-code");
-    const css = document.querySelector("#css-code");
-    const js = document.querySelector("#js-code");
-    const preview = document.querySelector("#preview");
-    function runProject() {
-      preview.srcdoc = `<!doctype html><html><head><style>${css.value}</style></head><body>${html.value}<script>${js.value}<\/script></body></html>`;
-    }
-    document.querySelector("#run-project").addEventListener("click", runProject);
-    [html, css, js].forEach((field) => field.addEventListener("input", runProject));
-    runProject();
-  </script>
+  <script src="data.js"></script><script src="app.js"></script><script src="editor.js"></script>
 </body>
 </html>

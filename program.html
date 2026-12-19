@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community program — Nexus Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav-wrap"><nav class="nav container">
+    <a class="brand" href="index.html"><span class="brand-mark">&lt;/&gt;</span><span>Nexus<span>Academy</span></span></a>
+    <button class="menu-button" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="nav-links"><a href="index.html">Learn</a><a class="active" href="index.html#showcase">Explore</a><a href="editor.html">Create</a></div>
+    <div class="nav-actions"><a class="button button-small button-ghost" href="profile.html">Profile</a><a class="button button-small" href="account.html">Account</a></div>
+  </nav></header>
+  <main class="container program-page" id="program-detail">
+    <div class="eyebrow"><span></span> Community program</div>
+    <div class="program-title-row"><div><h1 id="program-title"></h1><p id="program-byline"></p></div><div class="program-actions"><button class="vote-button" id="vote-program" type="button">▲ <span id="vote-count">0</span> votes</button><a class="button button-small button-ghost" id="edit-program" href="#" hidden>Edit program</a><button class="button button-small button-ghost" id="delete-program" type="button" hidden>Delete program</button></div></div>
+    <p class="program-description" id="program-description"></p>
+    <section class="program-preview"><div class="output-heading">Runnable preview</div><iframe id="program-preview" title="Program preview" sandbox="allow-scripts"></iframe></section>
+    <section class="discussion-panel">
+      <div class="section-heading"><div><div class="eyebrow"><span></span> Community</div><h2>Discussion</h2></div></div>
+      <form class="comment-form" id="comment-form"><label class="sr-only" for="comment-input">Write a comment</label><textarea id="comment-input" maxlength="500" rows="3" placeholder="Share a helpful thought or ask a question..." required></textarea><button class="button button-small" type="submit">Post comment</button></form>
+      <p class="account-note" id="discussion-hint"></p>
+      <div id="program-comments" class="program-comments"></div>
+    </section>
+  </main>
+  <script src="data.js"></script><script src="app.js"></script><script src="program.js"></script>
+</body>
+</html>

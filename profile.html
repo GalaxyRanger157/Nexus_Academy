@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your Profile — Nexus Academy</title>
+  <title>Profile — Nexus Academy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
@@ -10,22 +10,30 @@
 <body>
   <header class="nav-wrap"><nav class="nav container">
     <a class="brand" href="index.html"><span class="brand-mark">&lt;/&gt;</span><span>Nexus<span>Academy</span></span></a>
-    <div class="nav-links"><a href="index.html">Learn</a><a href="index.html#showcase">Explore</a><a href="editor.html">Editor</a></div>
-    <div class="nav-actions"><a class="button button-small button-ghost active" href="profile.html">Profile</a><a class="button button-small" href="index.html#courses">Start learning</a></div>
+    <button class="menu-button" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="nav-links"><a href="index.html">Learn</a><a href="index.html#showcase">Explore</a><a href="editor.html">Create</a></div>
+    <div class="nav-actions"><a class="button button-small button-ghost" href="profile.html">My profile</a><a class="button button-small" href="account.html">Account</a></div>
   </nav></header>
-  <main class="container">
-    <section class="profile-header">
-      <div class="profile-avatar">MC</div>
-      <div><h1>Maya Chen</h1><p>Frontend learner · Joined January 2026</p></div>
-      <div class="profile-stats"><div><strong>7</strong><span>Lessons</span></div><div><strong>3</strong><span>Projects</span></div><div><strong>124</strong><span>Likes</span></div></div>
+  <main class="container profile-page">
+    <section class="profile-header" id="profile-header"></section>
+    <div class="profile-toolbar"><div><div class="eyebrow"><span></span> Your work</div><h2>Programs</h2></div><a class="button" href="editor.html">Create a program <span>+</span></a></div>
+    <div class="showcase-grid profile-programs" id="profile-programs"></div>
+    <p class="empty-programs" id="empty-profile-programs">No programs yet. Build something and it will show up here.</p>
+    <section class="profile-panel profile-edit-panel">
+      <h2>Edit your profile</h2>
+      <form id="profile-form" class="stack-form">
+        <label>Display name<input name="displayName" maxlength="40" required></label>
+        <label>Bio<textarea name="bio" maxlength="180" rows="3" placeholder="A little about you..."></textarea></label>
+        <label>Avatar
+          <select name="avatar">
+            <option value="🧑‍💻">🧑‍💻 Builder</option><option value="👩‍🎨">👩‍🎨 Artist</option><option value="🦊">🦊 Fox</option><option value="🐙">🐙 Octopus</option><option value="🚀">🚀 Rocket</option><option value="🌱">🌱 Sprout</option>
+          </select>
+        </label>
+        <button class="button" type="submit">Save profile</button>
+        <p class="form-message" role="status"></p>
+      </form>
     </section>
-    <div class="profile-grid">
-      <section class="profile-panel"><h2>Current learning</h2>
-        <article class="course-card" style="min-height: 220px"><div class="course-top"><span class="course-icon html-icon">&lt;/&gt;</span><span class="level">Beginner</span></div><h3>HTML Foundations</h3><div class="progress-row"><div class="progress"><span style="width:35%"></span></div><strong>35%</strong></div><a class="card-link" href="courses/html.html">Continue <span>→</span></a></article>
-      </section>
-      <section class="profile-panel"><h2>Recent activity</h2><p style="color:var(--muted);font-size:12px">Completed “What is HTML?”</p><p style="color:var(--muted);font-size:12px">Liked Weatherly</p><p style="color:var(--muted);font-size:12px">Created Orbit Portfolio</p></section>
-    </div>
   </main>
-  <script src="app.js"></script>
+  <script src="data.js"></script><script src="app.js"></script><script src="profile.js"></script>
 </body>
 </html>

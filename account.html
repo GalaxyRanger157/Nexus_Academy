@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account — Nexus Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav-wrap"><nav class="nav container">
+    <a class="brand" href="index.html"><span class="brand-mark">&lt;/&gt;</span><span>Nexus<span>Academy</span></span></a>
+    <button class="menu-button" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="nav-links"><a href="index.html">Learn</a><a href="index.html#showcase">Explore</a><a href="editor.html">Create</a></div>
+    <div class="nav-actions"><a class="button button-small button-ghost" href="profile.html">Profile</a></div>
+  </nav></header>
+  <main class="container account-page">
+    <div class="eyebrow"><span></span> Your learning identity</div>
+    <h1>Make this space yours.</h1>
+    <p class="account-note">Create a local learner profile to save programs and personalize your page. This demo stores profile data only in this browser; it is not a secure online account.</p>
+    <div class="account-grid">
+      <section class="profile-panel">
+        <h2>Create a profile</h2>
+        <form id="create-account-form" class="stack-form">
+          <label>Display name<input name="displayName" maxlength="40" required placeholder="e.g. Taylor"></label>
+          <label>Bio<textarea name="bio" maxlength="180" rows="3" placeholder="What are you learning?"></textarea></label>
+          <label>Avatar<select name="avatar"><option value="🧑‍💻">🧑‍💻 Builder</option><option value="👩‍🎨">👩‍🎨 Artist</option><option value="🦊">🦊 Fox</option><option value="🐙">🐙 Octopus</option><option value="🚀">🚀 Rocket</option><option value="🌱">🌱 Sprout</option></select></label>
+          <button class="button" type="submit">Create profile <span>→</span></button>
+          <p class="form-message" role="status"></p>
+        </form>
+      </section>
+      <section class="profile-panel">
+        <h2>Switch local profile</h2>
+        <p class="account-note">Profiles saved in this browser:</p>
+        <form id="switch-account-form" class="stack-form">
+          <label>Choose profile<select name="accountId" id="account-select" required></select></label>
+          <button class="button button-ghost" type="submit">Use this profile</button>
+        </form>
+        <button class="button button-danger" id="delete-account" type="button">Delete current profile</button>
+        <p class="account-note small-note">Deleting removes this browser’s profile, projects, and comments for that profile. It does not affect a real GitHub account.</p>
+      </section>
+    </div>
+  </main>
+  <script src="data.js"></script><script src="app.js"></script><script src="account.js"></script>
+</body>
+</html>
