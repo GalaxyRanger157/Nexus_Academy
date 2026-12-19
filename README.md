@@ -12,6 +12,9 @@ python3 -m http.server 8000
 
 Then visit `http://localhost:8000`.
 
+## Run on github
+https://galaxyranger157.github.io/Nexus_Academy/
+
 ## Prototype features
 
 - Separate JavaScript and HTML + CSS learning paths
